@@ -9,7 +9,7 @@ export const SITE = {
   name: 'THE BAYATT',
   tagline: 'تکنالوژی به زبان ساده',
   // Fill these in — every link on the site updates after a rebuild.
-  domain: 'https://bayatty.github.io',          // e.g. https://bayatt.tech  (used in canonical, sitemap, og)
+  domain: 'https://bayatt.com',          // e.g. https://bayatt.tech  (used in canonical, sitemap, og)
   youtube: 'https://www.youtube.com/@Bayatty',
   tiktok: '',                                   // leave '' to hide
   instagram: '',                                // leave '' to hide
