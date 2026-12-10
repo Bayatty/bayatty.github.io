@@ -21,9 +21,9 @@ YouTube player instead of the local MP4. After that the matching `assets/video/*
 
 ## Adding a new lesson
 1. Copy one lesson object in `LESSONS` and put it **first** (newest first, so it becomes the featured lesson).
-2. Thumbnail: save as `assets/thumbs/<slug>.webp` and `.jpg` (540 px wide):
-   `ffmpeg -i ..\x_short_thumbnail.png -vf scale=540:-1 -quality 80 assets\thumbs\x.webp`
-   `ffmpeg -i ..\x_short_thumbnail.png -vf scale=540:-1 -q:v 4 assets\thumbs\x.jpg`
+2. Thumbnail (the website uses gray/yellow versions; YouTube keeps the neon ones): add the source to FILES in `..\render\make_gray_thumbs.mjs`, run it, render with `node render/render.mjs --html x_thumbnail_gray.html --stills 0` and copy `render/stills/t_00.00.png` to `thumbs_gray/x.png`. Then save it as `assets/thumbs/<slug>.webp` and `.jpg` (540 px wide), and bump `V` in build.mjs:
+   `ffmpeg -i ..\thumbs_gray\x.png -vf scale=540:-1 -quality 80 assets\thumbs\x.webp`
+   `ffmpeg -i ..\thumbs_gray\x.png -vf scale=540:-1 -q:v 4 assets\thumbs\x.jpg`
 3. Either set `youtube:` to the video ID, or compress the MP4 into `assets/video/<slug>.mp4`:
    `ffmpeg -i ..\x_short.mp4 -vf scale=720:-2 -c:v libx264 -crf 27 -preset slow -c:a aac -b:a 96k -movflags +faststart assets\video\x.mp4`
 4. Add any new words to `TERMS` (glossary); add the slug to `PATH.slugs` if it belongs in the learning path.
