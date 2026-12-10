@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, CATS, PATH, LESSONS, TERMS } from './data.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const V = '3'; // bump to bust browser cache after changing css/js
+const V = '4'; // bump to bust browser cache after changing css/js
 const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (s) => String(s).replace(/<[^>]+>/g, '');
@@ -106,7 +106,7 @@ ${body}
 function card(l, r = '', i = 0) {
   const c = CATS[l.cat];
   return `<a class="card" href="${r}lessons/${l.slug}.html" data-cat="${l.cat}" data-q="${esc(l.title + ' ' + l.en + ' ' + strip(l.desc))}" style="--c:${c.color}">
-  <div class="card-img"><img src="${r}assets/thumbs/${media(l)}.webp" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" width="540" height="960"></div>
+  <div class="card-img"><img src="${r}assets/thumbs/${media(l)}.webp?v=${V}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" width="540" height="960"></div>
   <div class="card-body">
     <span class="chip">${c.name}</span>
     <h3>${l.card}</h3>
@@ -119,11 +119,11 @@ function player(l, r) {
   const m = media(l);
   if (l.youtube) {
     return `<div class="player yt-lite" data-id="${esc(l.youtube)}" data-title="${esc(l.title)}">
-  <img src="${r}assets/thumbs/${m}.webp" alt="${esc(l.title)}" width="540" height="960">
+  <img src="${r}assets/thumbs/${m}.webp?v=${V}" alt="${esc(l.title)}" width="540" height="960">
   <button class="play" aria-label="پخشِ ویدیو">${ICON.play}</button>
 </div>`;
   }
-  return `<div class="player"><video controls preload="none" playsinline poster="${r}assets/thumbs/${m}.jpg" width="720" height="1280">
+  return `<div class="player"><video controls preload="none" playsinline poster="${r}assets/thumbs/${m}.jpg?v=${V}" width="720" height="1280">
   <source src="${r}assets/video/${m}.mp4" type="video/mp4">
 </video></div>`;
 }
@@ -214,11 +214,11 @@ function lessonPage(l) {
 
   return page({
     r, path: `lessons/${l.slug}.html`, title: strip(l.title), desc: l.desc, active: 'lessons', body,
-    og: `assets/thumbs/${media(l)}.jpg`,
+    og: `assets/thumbs/${media(l)}.jpg?v=${V}`,
     ld: [{
       '@context': 'https://schema.org', '@type': 'LearningResource', name: strip(l.title), description: l.desc,
       inLanguage: 'fa-AF', educationalLevel: 'Beginner', learningResourceType: 'Lesson',
-      image: url(`assets/thumbs/${media(l)}.jpg`), url: url(`lessons/${l.slug}.html`),
+      image: url(`assets/thumbs/${media(l)}.jpg?v=${V}`), url: url(`lessons/${l.slug}.html`),
       author: { '@type': 'Organization', name: SITE.name, url: SITE.youtube },
     }, {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -258,7 +258,7 @@ function home() {
       </ul>
     </div>
     <div class="hero-art" aria-hidden="true">
-      ${LESSONS.slice(1, 4).map((l, i) => `<img class="ph ph${i}" src="assets/thumbs/${media(l)}.webp" alt="" width="540" height="960">`).join('')}
+      ${LESSONS.slice(1, 4).map((l, i) => `<img class="ph ph${i}" src="assets/thumbs/${media(l)}.webp?v=${V}" alt="" width="540" height="960">`).join('')}
     </div>
   </div>
 </section>
@@ -266,7 +266,7 @@ function home() {
 <section class="sec">
   <div class="wrap">
     <a class="featured" href="lessons/${latest.slug}.html" style="--c:${lc.color}">
-      <img src="assets/thumbs/${media(latest)}.webp" alt="" width="540" height="960">
+      <img src="assets/thumbs/${media(latest)}.webp?v=${V}" alt="" width="540" height="960">
       <div>
         <span class="badge">تازه</span>
         <span class="chip">${lc.name}</span>
@@ -333,7 +333,7 @@ function home() {
 
   return page({
     path: '', title: SITE.name, desc: 'THE BAYATT: آموزشِ ساده و کوتاهِ تکنالوژی به دری؛ شبکه، امنیت، سخت‌افزار و ترفندهای ویندوز، با ویدیو، درسِ نوشتاری و آزمون.',
-    active: 'home', body, og: `assets/thumbs/${media(latest)}.jpg`,
+    active: 'home', body, og: `assets/thumbs/${media(latest)}.jpg?v=${V}`,
     ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: url(''), inLanguage: 'fa-AF' }],
   });
 }
