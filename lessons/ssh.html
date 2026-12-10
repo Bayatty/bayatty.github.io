@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa-AF" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH چیست و چطور کار می‌کند؟ | THE BAYATT</title>
+<meta name="description" content="SSH یعنی «پوستهٔ امن»: کنترولِ امنِ یک سرور از راهِ دور. ببین سرور چطور شناخته می‌شود، رمزگذاری چطور ساخته می‌شود و کلیدِ SSH چیست.">
+<link rel="canonical" href="https://bayatt.example/lessons/ssh.html">
+<meta name="theme-color" content="#070b18">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THE BAYATT">
+<meta property="og:locale" content="fa_AF">
+<meta property="og:title" content="SSH چیست و چطور کار می‌کند؟ | THE BAYATT">
+<meta property="og:description" content="SSH یعنی «پوستهٔ امن»: کنترولِ امنِ یک سرور از راهِ دور. ببین سرور چطور شناخته می‌شود، رمزگذاری چطور ساخته می‌شود و کلیدِ SSH چیست.">
+<meta property="og:url" content="https://bayatt.example/lessons/ssh.html">
+<meta property="og:image" content="https://bayatt.example/assets/thumbs/ssh.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/Sahel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"SSH چیست و چطور کار می‌کند؟","description":"SSH یعنی «پوستهٔ امن»: کنترولِ امنِ یک سرور از راهِ دور. ببین سرور چطور شناخته می‌شود، رمزگذاری چطور ساخته می‌شود و کلیدِ SSH چیست.","inLanguage":"fa-AF","educationalLevel":"Beginner","learningResourceType":"Lesson","image":"https://bayatt.example/assets/thumbs/ssh.jpg","url":"https://bayatt.example/lessons/ssh.html","author":{"@type":"Organization","name":"THE BAYATT","url":"https://www.youtube.com/@Bayatty"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"خانه","item":"https://bayatt.example/index.html"},{"@type":"ListItem","position":2,"name":"درس‌ها","item":"https://bayatt.example/lessons.html"},{"@type":"ListItem","position":3,"name":"SSH چیست و چطور کار می‌کند؟"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../index.html" aria-label="THE BAYATT — خانه">
+      <img src="../assets/img/emblem.png" alt="" width="40" height="38">
+      <span>THE BAYATT</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="منو"><span></span><span></span><span></span></button>
+    <nav id="nav" class="nav"><a href="../index.html">خانه</a><a href="../lessons.html" aria-current="page">درس‌ها</a><a href="../glossary.html">واژه‌نامه</a><a href="../about.html">دربارهٔ ما</a></nav>
+    <a class="btn btn-yt" href="https://www.youtube.com/@Bayatty" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg><span>سبسکرایب</span></a>
+  </div>
+</header>
+<main id="main">
+<article class="lesson" style="--c:#a78bfa">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسیر"><a href="../index.html">خانه</a><span>/</span><a href="../lessons.html#sec">امنیت</a><span>/</span><span aria-current="page">SSH چیست؟</span></nav>
+    <div class="lesson-grid">
+      <aside class="lesson-media"><div class="player"><video controls preload="none" playsinline poster="../assets/thumbs/ssh.jpg" width="720" height="1280">
+  <source src="../assets/video/ssh.mp4" type="video/mp4">
+</video></div>
+        <a class="btn btn-ghost wide" href="https://www.youtube.com/@Bayatty" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg> دیدن در یوتیوب</a>
+      </aside>
+      <div class="lesson-body">
+        <header class="lesson-head">
+          <span class="chip">امنیت</span>
+          <h1>SSH چیست و چطور کار می‌کند؟</h1>
+          <p class="en" dir="ltr">SSH</p>
+          <p class="hook">SSH چیست، و چطور به یک سرورِ دور، امن وصل می‌شویم؟</p>
+        </header>
+        <section class="prose"><p>SSH یعنی <b>«پوستهٔ امن»</b> (Secure Shell)؛ با آن، از کمپیوترِ خودت، یک سرورِ دیگر را از راهِ دور کنترول می‌کنی. هر چیزی که می‌نویسی، رمزگذاری‌شده به سرور می‌رسد.</p></section>
+        <section aria-labelledby="steps-h">
+          <h2 id="steps-h">سه قدمِ یک اتصالِ امن</h2>
+          <ol class="steps"><li class="step">
+  <span class="num">۱</span>
+  <div><h3>شناختنِ سرور</h3><p>سرور با کلیدِ مخصوصِ خودش ثابت می‌کند که همان سرورِ واقعی است؛ نه یک سرورِ جعلی.</p></div>
+</li><li class="step">
+  <span class="num">۲</span>
+  <div><h3>کلیدِ مشترک</h3><p>هر دو طرف، <b>بدونِ فرستادنِ کلید</b>، یک کلیدِ مشترک می‌سازند؛ و همه‌چیز رمزگذاری می‌شود.</p></div>
+</li><li class="step">
+  <span class="num">۳</span>
+  <div><h3>ورود با کلیدِ SSH</h3><p>تو با کلیدِ SSH وارد می‌شوی؛ <b>کلیدِ خصوصی</b> هیچ‌وقت از کمپیوترت بیرون نمی‌رود.</p></div>
+</li></ol>
+          
+        </section>
+        <div class="summary"><span class="tag">خلاصه</span><p>کنترولِ امنِ سرور، از هر جای دنیا.</p></div>
+        <div class="note warn"><span class="ico">!</span><p><b>احتیاط:</b> کلیدِ خصوصی‌ات را با هیچ‌کس شریک نکن!</p></div>
+        <section class="try" aria-labelledby="try-h">
+  <h2 id="try-h"><span class="tag">خودت امتحان کن</span>اولین کلیدِ SSHِ خودت را بساز</h2>
+  <ol><li>ویندوز ۱۰ و ۱۱ خودشان SSH دارند. <b>PowerShell</b> را باز کن و بنویس:</li></ol>
+  <div class="code"><code dir="ltr">ssh-keygen -t ed25519</code><button class="copy" data-copy="ssh-keygen -t ed25519" aria-label="کاپی"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 9h10v10H9zM5 15V5h10"/></svg><span>کاپی</span></button></div>
+  
+  <p>دو فایل ساخته می‌شود: <code>id_ed25519</code> (خصوصی — پیشِ خودت بماند) و <code>id_ed25519.pub</code> (عمومی — این را به سرور می‌دهی). برای وصل شدن: <code dir="ltr">ssh user@server-address</code></p>
+</section>
+        <section class="quiz" aria-labelledby="quiz-h">
+  <h2 id="quiz-h">آزمونِ کوتاه</h2>
+  <p class="muted">ببین چقدر یاد گرفتی؛ روی جوابِ درست بزن.</p>
+  <fieldset class="q" data-a="0">
+    <legend>۱. SSH مخففِ چیست؟</legend>
+    <button type="button" class="opt" data-i="0">Secure Shell</button><button type="button" class="opt" data-i="1">Super Speed Host</button><button type="button" class="opt" data-i="2">Safe Server Hub</button>
+  </fieldset><fieldset class="q" data-a="1">
+    <legend>۲. کدام کلید هیچ‌وقت نباید از کمپیوترت بیرون برود؟</legend>
+    <button type="button" class="opt" data-i="0">کلیدِ عمومی</button><button type="button" class="opt" data-i="1">کلیدِ خصوصی</button><button type="button" class="opt" data-i="2">هر دو را می‌شود فرستاد</button>
+  </fieldset><fieldset class="q" data-a="1">
+    <legend>۳. در SSH، کلیدِ مشترک چطور ساخته می‌شود؟</legend>
+    <button type="button" class="opt" data-i="0">از راهِ ایمیل فرستاده می‌شود</button><button type="button" class="opt" data-i="1">هر دو طرف آن را بدونِ فرستادن می‌سازند</button><button type="button" class="opt" data-i="2">روی کاغذ نوشته می‌شود</button>
+  </fieldset>
+  <p class="score" aria-live="polite"></p>
+</section>
+        <section aria-labelledby="terms-h"><h2 id="terms-h">واژه‌های این درس</h2><div class="terms"><a class="term-chip" href="../glossary.html#ssh"><b>پوستهٔ امن</b><span dir="ltr">SSH</span></a><a class="term-chip" href="../glossary.html#server"><b>سرور</b><span dir="ltr">Server</span></a><a class="term-chip" href="../glossary.html#encryption"><b>رمزگذاری</b><span dir="ltr">Encryption</span></a><a class="term-chip" href="../glossary.html#key-pair"><b>کلیدِ عمومی و خصوصی</b><span dir="ltr">Public / Private Key</span></a></div></section>
+        <nav class="pathnav" aria-label="مسیرِ یادگیری">
+  <p class="muted">مبانی شبکه در ۶ درس — درسِ ۶ از ۶</p>
+  <div>
+    <a class="pn prev" href="vpn.html"><small>درسِ قبلی</small>VPN چیست؟</a>
+    <span></span>
+  </div>
+</nav>
+      </div>
+    </div>
+    <section class="related" aria-labelledby="rel-h">
+      <h2 id="rel-h">درس‌های مرتبط</h2>
+      <div class="grid"><a class="card" href="../lessons/firewall.html" data-cat="sec" data-q="فایروال چیست و چطور کار می‌کند؟ Firewall فایروال مثلِ نگهبانِ دروازهٔ کمپیوتر است. ببین با قانون‌ها، بررسیِ بسته‌ها و بستنِ اتصال‌های ناشناس، چطور از تو محافظت می‌کند." style="--c:#a78bfa">
+  <div class="card-img"><img src="../assets/thumbs/firewall.webp" alt="" loading="lazy" width="540" height="960"></div>
+  <div class="card-body">
+    <span class="chip">امنیت</span>
+    <h3>فایروال</h3>
+    <p>فایروال مثلِ نگهبانِ دروازهٔ کمپیوتر است. ببین با قانون‌ها، بررسیِ بسته‌ها و بستنِ اتصال‌های ناشناس، چطور از تو محافظت می‌کند.</p>
+  </div>
+</a><a class="card" href="../lessons/vpn.html" data-cat="sec" data-q="VPN چیست و چطور کار می‌کند؟ VPN VPN چطور با رمزگذاری، تونلِ امن و تغییرِ IP از اطلاعات و حریمِ خصوصیِ تو در اینترنت محافظت می‌کند؟ توضیحِ ساده به دری." style="--c:#a78bfa">
+  <div class="card-img"><img src="../assets/thumbs/vpn.webp" alt="" loading="lazy" width="540" height="960"></div>
+  <div class="card-body">
+    <span class="chip">امنیت</span>
+    <h3>VPN چیست؟</h3>
+    <p>VPN چطور با رمزگذاری، تونلِ امن و تغییرِ IP از اطلاعات و حریمِ خصوصیِ تو در اینترنت محافظت می‌کند؟ توضیحِ ساده به دری.</p>
+  </div>
+</a><a class="card" href="../lessons/usb.html" data-cat="hw" data-q="انواعِ USB: کدام بهتر است؟ USB Types فرقِ USB تایپ‌A، مایکرو، تایپ‌C و لایتنینگ، و سرعتِ USB 2، 3 و 4 به زبانِ ساده؛ با یک نکتهٔ کاربردی دربارهٔ درگاهِ آبی." style="--c:#34d399">
+  <div class="card-img"><img src="../assets/thumbs/usb.webp" alt="" loading="lazy" width="540" height="960"></div>
+  <div class="card-body">
+    <span class="chip">سخت‌افزار</span>
+    <h3>انواعِ USB</h3>
+    <p>فرقِ USB تایپ‌A، مایکرو، تایپ‌C و لایتنینگ، و سرعتِ USB 2، 3 و 4 به زبانِ ساده؛ با یک نکتهٔ کاربردی دربارهٔ درگاهِ آبی.</p>
+  </div>
+</a></div>
+    </section>
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="../index.html"><img src="../assets/img/emblem.png" alt="" width="40" height="38"><span>THE BAYATT</span></a>
+      <p>تکنالوژی به زبان ساده. ویدیوهای کوتاه و درس‌های نوشتاری به دری، برای همه.</p>
+      <div class="socials"><a class="soc" href="https://www.youtube.com/@Bayatty" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9L15.5 12l-5.8 3.1Z"/></svg></a></div>
+    </div>
+    <div>
+      <h3>دسته‌ها</h3>
+      <ul><li><a href="../lessons.html#net">شبکه و اینترنت</a></li><li><a href="../lessons.html#sec">امنیت</a></li><li><a href="../lessons.html#hw">سخت‌افزار</a></li><li><a href="../lessons.html#win">ترفندهای ویندوز</a></li></ul>
+    </div>
+    <div>
+      <h3>تازه‌ترین درس‌ها</h3>
+      <ul><li><a href="../lessons/usb.html">انواعِ USB</a></li><li><a href="../lessons/wifi.html">باندهای وای‌فای</a></li><li><a href="../lessons/shutdown.html">خاموشی با یک کلید</a></li><li><a href="../lessons/firewall.html">فایروال</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-bot">© ۲۰۲۶ THE BAYATT</div>
+</footer>
+<script src="../assets/main.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+// THE BAYATT — site interactions
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+  // mobile menu
+  const mb = $('.menu-btn'), nav = $('#nav');
+  if (mb) mb.addEventListener('click', () => {
+    const open = mb.getAttribute('aria-expanded') !== 'true';
+    mb.setAttribute('aria-expanded', open);
+    nav.classList.toggle('open', open);
+  });
+
+  // copy buttons
+  $$('.copy').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); } catch { return; }
+    const s = $('span', b); const t = s.textContent;
+    b.classList.add('ok'); s.textContent = 'کاپی شد';
+    setTimeout(() => { b.classList.remove('ok'); s.textContent = t; }, 1600);
+  }));
+
+  // YouTube lite embed (loads the player only when clicked)
+  $$('.yt-lite').forEach((el) => el.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.dataset.id)}?autoplay=1&rel=0`;
+    f.title = el.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    el.replaceChildren(f);
+  }, { once: true }));
+
+  // quiz
+  const quiz = $('.quiz');
+  if (quiz) {
+    const qs = $$('.q', quiz); let done = 0, right = 0;
+    qs.forEach((q) => $$('.opt', q).forEach((o) => o.addEventListener('click', () => {
+      const a = +q.dataset.a, i = +o.dataset.i;
+      $$('.opt', q).forEach((x) => { x.disabled = true; if (+x.dataset.i === a) x.classList.add('right'); });
+      if (i !== a) o.classList.add('wrong'); else right++;
+      if (++done === qs.length) {
+        const msg = right === qs.length ? 'عالی! همه را درست جواب دادی 🎉' : right ? 'خوب بود! درس را یک بارِ دیگر مرور کن.' : 'اشکالی ندارد؛ ویدیو را دوباره ببین و امتحان کن.';
+        $('.score', quiz).textContent = `${fa(right)} از ${fa(qs.length)} — ${msg}`;
+      }
+    })));
+  }
+
+  // list filter (lessons page / glossary page)
+  function filterList({ input, items, chips, empty }) {
+    let cat = 'all';
+    const run = () => {
+      const q = (input?.value || '').trim().toLowerCase(); let n = 0;
+      items.forEach((it) => {
+        const ok = (cat === 'all' || it.dataset.cat === cat) && (!q || it.dataset.q.toLowerCase().includes(q));
+        it.hidden = !ok; if (ok) n++;
+      });
+      if (empty) empty.hidden = n > 0;
+    };
+    input?.addEventListener('input', run);
+    chips?.forEach((c) => c.addEventListener('click', () => {
+      cat = c.dataset.f;
+      chips.forEach((x) => x.setAttribute('aria-pressed', x === c));
+      history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat);
+      run();
+    }));
+    const h = location.hash.slice(1);
+    const start = chips?.find((c) => c.dataset.f === h);
+    if (start) start.click(); else run();
+  }
+  if ($('#lgrid')) filterList({ input: $('#lsearch'), items: $$('#lgrid .card'), chips: $$('.fchip'), empty: $('#lempty') });
+  if ($('#glist')) filterList({ input: $('#gsearch'), items: $$('#glist .gterm'), empty: $('#gempty') });
+
+  // password strength (runs only in this browser — nothing is sent anywhere)
+  const pw = $('#pw-input');
+  if (pw) {
+    const bar = $('#pw-bar'), out = $('#pw-out'), tips = $('#pw-tips');
+    $('#pw-eye').addEventListener('click', (e) => {
+      const show = pw.type === 'password'; pw.type = show ? 'text' : 'password';
+      e.target.textContent = show ? 'پنهان' : 'نمایش';
+    });
+    const common = /^(123456|password|qwerty|111111|123123|abc123|iloveyou|admin|welcome|000000|1q2w3e|654321|afghanistan|kabul)/i;
+    pw.addEventListener('input', () => {
+      const v = pw.value, t = [];
+      if (!v) { bar.style.width = 0; out.textContent = '—'; tips.innerHTML = ''; return; }
+      let pool = 0;
+      if (/[a-z]/.test(v)) pool += 26; else t.push('حروفِ کوچکِ انگلیسی اضافه کن');
+      if (/[A-Z]/.test(v)) pool += 26; else t.push('حروفِ بزرگ (A–Z) اضافه کن');
+      if (/\d/.test(v)) pool += 10; else t.push('عدد اضافه کن');
+      if (/[^a-zA-Z0-9]/.test(v)) pool += 33; else t.push('یک نشانه مثلِ ! یا # اضافه کن');
+      if (v.length < 12) t.push('حداقل ۱۲ حرف باشد؛ طول از همه مهم‌تر است');
+      let bits = v.length * Math.log2(pool || 1);
+      if (common.test(v)) { bits = Math.min(bits, 10); t.unshift('این رمز در فهرستِ رمزهای مشهور است!'); }
+      if (/(.)\1{2,}/.test(v)) { bits *= 0.7; t.push('حروفِ تکراری پشتِ هم نگذار'); }
+      const lv = bits < 28 ? 0 : bits < 45 ? 1 : bits < 65 ? 2 : 3;
+      const L = [['خیلی ضعیف', '#ff4d6d', 15], ['ضعیف', '#fb923c', 40], ['خوب', '#fbbf24', 70], ['قوی', '#34d399', 100]][lv];
+      bar.style.width = L[2] + '%'; bar.style.background = L[1];
+      out.textContent = `قدرت: ${L[0]}`; out.style.color = L[1];
+      tips.innerHTML = t.slice(0, 3).map((x) => `<li>${x}</li>`).join('');
+    });
+  }
+})();
