@@ -326,3 +326,46 @@ td[dir=ltr]{font-family:Inter,sans-serif;font-weight:800;text-align:right}
 .skip:focus{right:auto;top:8px}
 .two>*,.lesson-grid>*,.hero-in>*,.featured>*{min-width:0}
 .code code{min-width:0;flex:1}
+
+/* ── Theme: gray #2b2d31 / silver #d9dadc / yellow #ffc903 (overrides the neon colours above) ── */
+:root{
+  --bg:#2b2d31; --bg2:#232428; --sf:#34363b; --sf2:#3d3f45;
+  --ln:rgba(217,218,220,.10); --ln2:rgba(217,218,220,.20);
+  --tx:#d9dadc; --mu:#a8aaaf; --mu2:#8b8d93;
+  --y:#ffc903; --vi:#ffc903; --pu:#ffc903; --cy:#ffc903; --am:#ffc903;
+}
+/* one accent everywhere: every category/lesson colour becomes yellow */
+[style*="--c:"]{--c:#ffc903!important}
+
+body{background-image:radial-gradient(900px 500px at 85% -10%,rgba(255,201,3,.06),transparent 60%)}
+h1,h2,h3,.brand{color:#ffc903}
+.lesson-head h1,.featured h2{color:#ffc903}
+.card h3,.cat b,.path b,.step h3,.q legend,.gterm dt b,.term-chip b,.pn{color:#ffc903}
+.grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ffc903}
+.big404{background:none;color:#ffc903}
+.prose p,.step p,.try>p,.gterm dd{color:#d9dadc}
+
+.top{background:rgba(35,36,40,.9)}
+.nav{background:transparent}
+@media (max-width:820px){.nav{background:rgba(35,36,40,.98)}}
+.brand img{filter:none}
+
+.btn-pri{background:#ffc903;color:#2b2d31;box-shadow:none}
+.btn-pri:hover{background:#ffd43a;box-shadow:0 6px 20px -8px rgba(255,201,3,.6)}
+.num,.tag,.fchip[aria-pressed=true]{color:#2b2d31}
+.num{box-shadow:none}
+
+:not(pre)>code{background:rgba(255,201,3,.10);border-color:rgba(255,201,3,.28);color:#ffe27a}
+.code{background:#1e1f22}
+.code code{color:#ffe27a}
+
+.featured{background:var(--sf)}
+.path-box,.pathnav{background:var(--sf)}
+.path a{background:var(--bg2)}
+.cta-band{background:var(--sf)}
+.ph0{box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.player{box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+.gterm:target{box-shadow:0 0 0 3px rgba(255,201,3,.25)}
+.note.tip{background:rgba(255,201,3,.07);border-color:rgba(255,201,3,.3)}
+.note.tip .ico{color:#2b2d31}
+.foot{background:#232428}
