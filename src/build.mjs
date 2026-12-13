@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, CATS, PATH, LESSONS, TERMS } from './data.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const V = '5'; // bump to bust browser cache after changing css/js
+const V = '6'; // bump to bust browser cache after changing css/js
 const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (s) => String(s).replace(/<[^>]+>/g, '');
@@ -21,7 +21,15 @@ const ICON = {
   ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.4 2 9.6 2 7.9 2.1 6.3 2.2 4.9 2.5 3.7 3.7S2.2 6.3 2.1 7.9C2 9.6 2 14.4 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.7.1-6.5 0-8.2Zm-2.2 10.5a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.8.4s-4.5.1-5.8-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.8s-.1-4.5.4-5.8a3.3 3.3 0 0 1 1.9-1.9C7.5 4.1 10.6 4.2 12 4.2s4.5-.1 5.8.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.8s.1 4.5-.4 5.8Z"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>',
   copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 9h10v10H9zM5 15V5h10"/></svg>',
+  search: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM16 16l5 5"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg>',
+};
+
+const CAT_ICON = {
+  net: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.3" r="1.6" fill="currentColor"/></svg>',
+  sec: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.5 4 5.5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10v-6l-8-3Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+  hw: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg>',
+  win: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.3 10.4 4.3v7.1H3V5.3Zm8.6-1.2L21 2.8v8.6h-9.4V4.1ZM3 12.6h7.4v7.1L3 18.7v-6.1Zm8.6 0H21v8.6l-9.4-1.3v-7.3Z"/></svg>',
 };
 
 const socials = () =>
@@ -107,7 +115,7 @@ function card(l, r = '', i = 0) {
   const c = CATS[l.cat];
   const [w, h] = l.wide ? [960, 540] : [540, 960];
   return `<a class="card${l.wide ? ' wide' : ''}" href="${r}lessons/${l.slug}.html" data-cat="${l.cat}" data-q="${esc(l.title + ' ' + l.en + ' ' + strip(l.desc))}" style="--c:${c.color}">
-  <div class="card-img"><img src="${r}assets/thumbs/${media(l)}.webp?v=${V}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" width="${w}" height="${h}"></div>
+  <div class="card-img"><img src="${r}assets/thumbs/${media(l)}.webp?v=${V}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" width="${w}" height="${h}"><span class="play-ov" aria-hidden="true">${ICON.play}</span></div>
   <div class="card-body">
     <span class="chip">${c.name}</span>${l.duration ? ` <span class="dur">ویدیوی کامل · ${l.duration}</span>` : ''}
     <h3>${l.card}</h3>
@@ -258,31 +266,36 @@ function home() {
   const body = `<section class="hero">
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <p class="eyebrow">آموزشِ تکنالوژی به دری</p>
-      <h1>تکنالوژی<br><span class="grad">به زبانِ ساده</span></h1>
+      <p class="live-pill"><span class="dot" aria-hidden="true"></span>آموزشِ تکنالوژی به دری · هر هفته یک ویدیوی تازه</p>
+      <h1>تکنالوژی<br><span class="hl">به زبانِ ساده</span></h1>
       <p class="lead">DNS، VPN، فایروال، وای‌فای و… هر موضوع در یک ویدیوی کوتاه، با یک درسِ نوشتاری، دستورهایی که خودت امتحان کنی و یک آزمونِ کوتاه.</p>
+      <a class="typer" href="lessons.html" aria-label="جست‌وجو در درس‌ها">${ICON.search}<span class="rot" data-words="${esc(LESSONS.map((l) => l.card).join('|'))}">${LESSONS[0].card}</span><span class="caret" aria-hidden="true"></span></a>
       <div class="hero-cta">
-        <a class="btn btn-pri" href="lessons/${PATH.slugs[0]}.html">از درسِ اوّل شروع کن ${ICON.arrow}</a>
+        <a class="btn btn-pri shine" href="lessons/${PATH.slugs[0]}.html">از درسِ اوّل شروع کن ${ICON.arrow}</a>
         <a class="btn btn-ghost" href="lessons.html">همهٔ درس‌ها</a>
       </div>
       <ul class="stats">
-        <li><b>${fa(LESSONS.length)}</b><span>درس</span></li>
-        <li><b>${fa(Object.keys(CATS).length)}</b><span>دسته</span></li>
-        <li><b>${fa(Object.keys(TERMS).length)}</b><span>واژه</span></li>
+        <li><b data-count="${LESSONS.length}">${fa(LESSONS.length)}</b><span>درس</span></li>
+        <li><b data-count="${Object.keys(CATS).length}">${fa(Object.keys(CATS).length)}</b><span>دسته</span></li>
+        <li><b data-count="${Object.keys(TERMS).length}">${fa(Object.keys(TERMS).length)}</b><span>واژه</span></li>
       </ul>
     </div>
     <div class="hero-art" aria-hidden="true">
-      ${LESSONS.slice(1, 4).map((l, i) => `<img class="ph ph${i}" src="assets/thumbs/${media(l)}.webp?v=${V}" alt="" width="540" height="960">`).join('')}
+      <div class="glow"></div>
+      ${LESSONS.filter((l) => !l.wide).slice(0, 3).map((l, i) => `<img class="ph ph${i}" src="assets/thumbs/${media(l)}.webp?v=${V}" alt="" width="540" height="960">`).join('')}
+      <span class="float f1">DNS</span><span class="float f2">VPN</span><span class="float f3">SSH</span><span class="float f4">Wi‑Fi</span>
     </div>
   </div>
 </section>
 
+<div class="ribbon" aria-hidden="true"><div class="ribbon-in"><div class="track">${(() => { const t = [...new Set(LESSONS.map((l) => l.en.split(/[:(]/)[0].trim()))].map((x) => `<span>${esc(x)}</span><i>✦</i>`).join(''); return t + t; })()}</div></div></div>
+
 <section class="sec">
   <div class="wrap">
     <a class="featured${latest.wide ? ' wide' : ''}" href="lessons/${latest.slug}.html" style="--c:${lc.color}">
-      <img src="assets/thumbs/${media(latest)}.webp?v=${V}" alt="" width="${latest.wide ? 960 : 540}" height="${latest.wide ? 540 : 960}">
+      <div class="fimg"><img src="assets/thumbs/${media(latest)}.webp?v=${V}" alt="" width="${latest.wide ? 960 : 540}" height="${latest.wide ? 540 : 960}"><span class="play-ov big" aria-hidden="true">${ICON.play}</span></div>
       <div>
-        <span class="badge">تازه</span>
+        <span class="badge pulse">ویدیوی تازه</span>
         <span class="chip">${lc.name}</span>${latest.duration ? ` <span class="dur">ویدیوی کامل · ${latest.duration}</span>` : ''}
         <h2>${latest.title}</h2>
         <p>${latest.desc}</p>
@@ -294,8 +307,8 @@ function home() {
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>دسته‌ها</h2></div>
-    <div class="cats">${Object.entries(CATS).map(([k, c]) => `<a class="cat" href="lessons.html#${k}" style="--c:${c.color}"><b>${c.name}</b><span>${fa(catCount(k))} درس</span></a>`).join('')}</div>
+    <div class="sec-head"><div><p class="eyebrow">چه چیزی یاد بگیری؟</p><h2>دسته‌ها</h2></div></div>
+    <div class="cats">${Object.entries(CATS).map(([k, c]) => `<a class="cat" href="lessons.html#${k}" style="--c:${c.color}"><span class="cat-ico">${CAT_ICON[k] || ''}</span><b>${c.name}</b><span>${fa(catCount(k))} درس</span><span class="cat-go">${ICON.arrow}</span></a>`).join('')}</div>
   </div>
 </section>
 
@@ -310,7 +323,7 @@ function home() {
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head"><h2>تازه‌ترین درس‌ها</h2><a class="link" href="lessons.html">همه ${ICON.arrow}</a></div>
+    <div class="sec-head"><div><p class="eyebrow">تازه از یوتیوب</p><h2>تازه‌ترین درس‌ها</h2></div><a class="link" href="lessons.html">همه ${ICON.arrow}</a></div>
     <div class="grid">${LESSONS.slice(1, 7).map((l, i) => card(l, '', i)).join('')}</div>
   </div>
 </section>
@@ -339,7 +352,7 @@ function home() {
   <div class="wrap">
     <div class="cta-band">
       <img src="assets/img/emblem.png" alt="" width="80" height="75">
-      <div><h2>هر هفته یک موضوعِ تازه</h2><p>در یوتیوب سبسکرایب کن تا درسِ بعدی را از دست ندهی.</p></div>
+      <div><h2>درسِ بعدی را از دست نده!</h2><p>هر هفته یک موضوعِ تازه، ساده و به دری. همین حالا سبسکرایب کن و زنگوله 🔔 را روشن کن.</p></div>
       <a class="btn btn-yt lg" href="${SITE.youtube}" target="_blank" rel="noopener">${ICON.yt}<span>سبسکرایب در یوتیوب</span></a>
     </div>
   </div>

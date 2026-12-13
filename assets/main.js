@@ -121,3 +121,91 @@
     box.scrollIntoView({ block: 'nearest' });
   }));
 })();
+
+// ── Catchy v2: motion and small delights
+(() => {
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // header shadow after scrolling
+  const top = document.querySelector('.top');
+  const onScroll = () => top && top.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // typing search bar: cycles through the lesson titles
+  const rot = document.querySelector('.rot');
+  if (rot && !still) {
+    const words = rot.dataset.words.split('|'); let w = 0, c = words[0].length, del = true;
+    const tick = () => {
+      const word = words[w];
+      if (del) { c--; if (c <= 0) { del = false; w = (w + 1) % words.length; } }
+      else { c++; if (c >= words[w].length) { del = true; rot.textContent = words[w]; return setTimeout(tick, 1900); } }
+      rot.textContent = words[w].slice(0, Math.max(c, 0)) || '\u200c';
+      setTimeout(tick, del ? 35 : 70);
+    };
+    setTimeout(tick, 2200);
+  }
+
+  // count-up stats
+  const counts = $$('[data-count]');
+  const countUp = (el) => {
+    const n = +el.dataset.count, t0 = performance.now();
+    const f = (t) => { const p = Math.min((t - t0) / 1100, 1); el.textContent = fa(Math.round(n * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+
+  // reveal sections as they scroll into view (only what starts below the fold)
+  const sel = '.sec-head,.featured,.cat,.path li,.grid .card,.tool,.gloss-teaser,.cta-band,.step,.lesson-body>section,.gterm,.chapters-box';
+  const io = 'IntersectionObserver' in window && !still ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' }) : null;
+  if (io) {
+    $$(sel).forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      const sib = [...el.parentElement.children].indexOf(el);
+      el.style.transitionDelay = `${(sib % 4) * 80}ms`;
+      el.classList.add('rv'); io.observe(el);
+    });
+  }
+  if (counts.length && !still) {
+    const co = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } }));
+    counts.forEach((el) => co.observe(el));
+  }
+
+  // glow that follows the mouse on cards
+  $$('.card,.cat,.featured,.path a').forEach((el) => el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+
+  // reading progress bar on lesson pages
+  const body = document.querySelector('.lesson-body');
+  if (body) {
+    const bar = document.createElement('div'); bar.className = 'read-prog'; document.body.append(bar);
+    const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(scrollY / h, 1) : 0})`; };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  }
+
+  // confetti when every quiz answer is right
+  const quiz = document.querySelector('.quiz');
+  if (quiz && !still) {
+    const qs = $$('.q', quiz);
+    quiz.addEventListener('click', () => setTimeout(() => {
+      if (quiz.dataset.party || !qs.every((q) => q.querySelector('.opt:disabled'))) return;
+      if (qs.some((q) => q.querySelector('.opt.wrong'))) return;
+      quiz.dataset.party = 1;
+      const box = document.createElement('div'); box.className = 'confetti';
+      const cols = ['#ffc903', '#ffe066', '#d9dadc', '#ffffff', '#ff3355'];
+      for (let i = 0; i < 90; i++) {
+        const p = document.createElement('i');
+        p.style.left = `${Math.random() * 100}%`; p.style.background = cols[i % cols.length];
+        p.style.setProperty('--dx', `${(Math.random() - .5) * 240}px`); p.style.setProperty('--r', `${Math.random() * 900 - 450}deg`);
+        p.style.animationDuration = `${1.8 + Math.random() * 1.6}s`; p.style.animationDelay = `${Math.random() * .4}s`;
+        box.append(p);
+      }
+      document.body.append(box); setTimeout(() => box.remove(), 4200);
+    }, 50));
+  }
+})();
