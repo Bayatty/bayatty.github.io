@@ -97,3 +97,27 @@
     });
   }
 })();
+
+// video chapters: jump the lesson's video to a time
+(() => {
+  const chaps = document.querySelectorAll('.chap');
+  if (!chaps.length) return;
+  chaps.forEach((b) => b.addEventListener('click', () => {
+    const t = +b.dataset.t;
+    const box = document.querySelector('.lesson-media .player');
+    const v = box.querySelector('video');
+    if (v) {
+      const go = () => { v.currentTime = t; v.play().catch(() => {}); };
+      if (v.readyState >= 1) go(); else { v.preload = 'metadata'; v.addEventListener('loadedmetadata', go, { once: true }); v.load(); }
+    } else if (box.dataset.id) {
+      // YouTube: (re)load the player at that time
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.id)}?autoplay=1&rel=0&start=${t}`;
+      f.title = box.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+      box.replaceChildren(f);
+    }
+    chaps.forEach((x) => x.removeAttribute('aria-current'));
+    b.setAttribute('aria-current', 'true');
+    box.scrollIntoView({ block: 'nearest' });
+  }));
+})();

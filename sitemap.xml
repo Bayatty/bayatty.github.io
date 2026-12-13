@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bayatt.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/glossary.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/about.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons/usb.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons/wifi.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons/shutdown.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons/firewall.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons/internet.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons/display-ports.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons/ssh.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons/vpn.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://bayatt.com/lessons/dns.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://bayatt.com/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/glossary.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/about.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/vpn-vs-dns.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/usb.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/wifi.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/shutdown.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/firewall.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/internet.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/display-ports.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/ssh.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/vpn.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://bayatt.com/lessons/dns.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, CATS, PATH, LESSONS, TERMS } from './data.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const V = '4'; // bump to bust browser cache after changing css/js
+const V = '5'; // bump to bust browser cache after changing css/js
 const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (s) => String(s).replace(/<[^>]+>/g, '');
@@ -105,10 +105,11 @@ ${body}
 // ───────────────────────── components
 function card(l, r = '', i = 0) {
   const c = CATS[l.cat];
-  return `<a class="card" href="${r}lessons/${l.slug}.html" data-cat="${l.cat}" data-q="${esc(l.title + ' ' + l.en + ' ' + strip(l.desc))}" style="--c:${c.color}">
-  <div class="card-img"><img src="${r}assets/thumbs/${media(l)}.webp?v=${V}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" width="540" height="960"></div>
+  const [w, h] = l.wide ? [960, 540] : [540, 960];
+  return `<a class="card${l.wide ? ' wide' : ''}" href="${r}lessons/${l.slug}.html" data-cat="${l.cat}" data-q="${esc(l.title + ' ' + l.en + ' ' + strip(l.desc))}" style="--c:${c.color}">
+  <div class="card-img"><img src="${r}assets/thumbs/${media(l)}.webp?v=${V}" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" width="${w}" height="${h}"></div>
   <div class="card-body">
-    <span class="chip">${c.name}</span>
+    <span class="chip">${c.name}</span>${l.duration ? ` <span class="dur">ویدیوی کامل · ${l.duration}</span>` : ''}
     <h3>${l.card}</h3>
     <p>${strip(l.desc)}</p>
   </div>
@@ -117,16 +118,24 @@ function card(l, r = '', i = 0) {
 
 function player(l, r) {
   const m = media(l);
+  const cls = l.wide ? 'player wide' : 'player';
   if (l.youtube) {
-    return `<div class="player yt-lite" data-id="${esc(l.youtube)}" data-title="${esc(l.title)}">
-  <img src="${r}assets/thumbs/${m}.webp?v=${V}" alt="${esc(l.title)}" width="540" height="960">
+    return `<div class="${cls} yt-lite" data-id="${esc(l.youtube)}" data-title="${esc(l.title)}">
+  <img src="${r}assets/thumbs/${m}.webp?v=${V}" alt="${esc(l.title)}" width="${l.wide ? 960 : 540}" height="${l.wide ? 540 : 960}">
   <button class="play" aria-label="پخشِ ویدیو">${ICON.play}</button>
 </div>`;
   }
-  return `<div class="player"><video controls preload="none" playsinline poster="${r}assets/thumbs/${m}.jpg?v=${V}" width="720" height="1280">
+  return `<div class="${cls}"><video controls preload="none" playsinline poster="${r}assets/thumbs/${m}.jpg?v=${V}" width="${l.wide ? 1280 : 720}" height="${l.wide ? 720 : 1280}">
   <source src="${r}assets/video/${m}.mp4" type="video/mp4">
 </video></div>`;
 }
+
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const chapters = (l) => l.chapters ? `<nav class="chapters-box" aria-label="فصل‌های ویدیو">
+  <h2>فصل‌های ویدیو</h2>
+  <ol class="chapters">${l.chapters.map(([s, t]) => `<li><button type="button" class="chap" data-t="${s}"><span dir="ltr">${clock(s)}</span>${t}</button></li>`).join('')}</ol>
+</nav>` : '';
+const ytWatch = (l) => (l.wide ? `https://www.youtube.com/watch?v=${esc(l.youtube)}` : `https://www.youtube.com/shorts/${esc(l.youtube)}`);
 
 const codeBlock = (c, label = '') =>
   `<div class="code"><code dir="ltr">${esc(c)}</code><button class="copy" data-copy="${esc(c)}" aria-label="کاپی">${ICON.copy}<span>کاپی</span></button></div>${label ? `<p class="code-lab">${label}</p>` : ''}`;
@@ -146,7 +155,10 @@ function lessonPage(l) {
   <div><h3>${s.t}</h3><p>${s.d}</p>${s.ips ? `<div class="ips">${s.ips.map((ip) => codeBlock(ip)).join('')}</div>` : ''}</div>
 </li>`).join('');
 
-  const table = l.table ? `<div class="tbl"><table><thead><tr>${l.table.head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${l.table.rows.map((row) => `<tr>${row.map((d, i) => `<td${i === 0 ? ' dir="ltr"' : ''}>${d}</td>`).join('')}</tr>`).join('')}</tbody></table><p>${l.table.note}</p></div>` : '';
+  const tableHtml = l.table ? `<div class="tbl${l.table.compare ? ' compare' : ''}"><table><thead><tr>${l.table.head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${l.table.rows.map((row) => `<tr>${row.map((d, i) => `<td${i === 0 && !l.table.compare ? ' dir="ltr"' : ''}>${d}</td>`).join('')}</tr>`).join('')}</tbody></table><p>${l.table.note}</p></div>` : '';
+  // a table with a title gets its own section before the steps; otherwise it follows the steps
+  const table = l.table && !l.table.title ? tableHtml : '';
+  const tableSection = l.table && l.table.title ? `<section aria-labelledby="tbl-h"><h2 id="tbl-h">${l.table.title}</h2>${tableHtml}</section>` : '';
 
   const t = l.tryIt;
   const tryIt = `<section class="try" aria-labelledby="try-h">
@@ -180,18 +192,20 @@ function lessonPage(l) {
   const body = `<article class="lesson" style="--c:${c.color}">
   <div class="wrap">
     <nav class="crumbs" aria-label="مسیر"><a href="${r}index.html">خانه</a><span>/</span><a href="${r}lessons.html#${l.cat}">${c.name}</a><span>/</span><span aria-current="page">${l.card}</span></nav>
-    <div class="lesson-grid">
+    <div class="lesson-grid${l.wide ? ' is-wide' : ''}">
       <aside class="lesson-media">${player(l, r)}
-        ${SITE.youtube ? `<a class="btn btn-ghost wide" href="${l.youtube ? `https://www.youtube.com/shorts/${esc(l.youtube)}` : SITE.youtube}" target="_blank" rel="noopener">${ICON.yt} دیدن در یوتیوب</a>` : ''}
+        ${SITE.youtube ? `<a class="btn btn-ghost wide" href="${l.youtube ? ytWatch(l) : SITE.youtube}" target="_blank" rel="noopener">${ICON.yt} دیدن در یوتیوب</a>` : ''}
+        ${chapters(l)}
       </aside>
       <div class="lesson-body">
         <header class="lesson-head">
-          <span class="chip">${c.name}</span>
+          <span class="chip">${c.name}</span>${l.duration ? ` <span class="dur">ویدیوی کامل · ${l.duration}</span>` : ''}
           <h1>${l.title}</h1>
           <p class="en" dir="ltr">${l.en}</p>
           <p class="hook">${l.hook}</p>
         </header>
         <section class="prose">${l.intro.map((p) => `<p>${p}</p>`).join('')}</section>
+        ${tableSection}
         <section aria-labelledby="steps-h">
           <h2 id="steps-h">${l.stepsTitle}</h2>
           <ol class="steps">${steps}</ol>
@@ -265,11 +279,11 @@ function home() {
 
 <section class="sec">
   <div class="wrap">
-    <a class="featured" href="lessons/${latest.slug}.html" style="--c:${lc.color}">
-      <img src="assets/thumbs/${media(latest)}.webp?v=${V}" alt="" width="540" height="960">
+    <a class="featured${latest.wide ? ' wide' : ''}" href="lessons/${latest.slug}.html" style="--c:${lc.color}">
+      <img src="assets/thumbs/${media(latest)}.webp?v=${V}" alt="" width="${latest.wide ? 960 : 540}" height="${latest.wide ? 540 : 960}">
       <div>
         <span class="badge">تازه</span>
-        <span class="chip">${lc.name}</span>
+        <span class="chip">${lc.name}</span>${latest.duration ? ` <span class="dur">ویدیوی کامل · ${latest.duration}</span>` : ''}
         <h2>${latest.title}</h2>
         <p>${latest.desc}</p>
         <span class="more">خواندنِ درس ${ICON.arrow}</span>
