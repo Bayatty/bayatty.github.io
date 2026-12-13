@@ -155,7 +155,7 @@ function lessonPage(l) {
   <div><h3>${s.t}</h3><p>${s.d}</p>${s.ips ? `<div class="ips">${s.ips.map((ip) => codeBlock(ip)).join('')}</div>` : ''}</div>
 </li>`).join('');
 
-  const tableHtml = l.table ? `<div class="tbl${l.table.compare ? ' compare' : ''}"><table><thead><tr>${l.table.head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${l.table.rows.map((row) => `<tr>${row.map((d, i) => `<td${i === 0 && !l.table.compare ? ' dir="ltr"' : ''}>${d}</td>`).join('')}</tr>`).join('')}</tbody></table><p>${l.table.note}</p></div>` : '';
+  const tableHtml = l.table ? `<div class="tbl${l.table.compare ? ' compare' : ''}${l.table.stack ? ' stack' : ''}"><table><thead><tr>${l.table.head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${l.table.rows.map((row) => `<tr>${row.map((d, i) => `<td${i === 0 && !l.table.compare ? ' dir="ltr"' : ''}>${d}</td>`).join('')}</tr>`).join('')}</tbody></table><p>${l.table.note}</p></div>` : '';
   // a table with a title gets its own section before the steps; otherwise it follows the steps
   const table = l.table && !l.table.title ? tableHtml : '';
   const tableSection = l.table && l.table.title ? `<section aria-labelledby="tbl-h"><h2 id="tbl-h">${l.table.title}</h2>${tableHtml}</section>` : '';

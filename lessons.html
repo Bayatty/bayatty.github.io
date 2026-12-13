@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/Sahel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css?v=5">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://bayatt.com/lessons/vpn-vs-dns.html","name":"VPN یا DNS؟ کدام واقعاً از شما محافظت می‌کند؟"},{"@type":"ListItem","position":2,"url":"https://bayatt.com/lessons/usb.html","name":"انواعِ USB: کدام بهتر است؟"},{"@type":"ListItem","position":3,"url":"https://bayatt.com/lessons/wifi.html","name":"باندهای وای‌فای: ۲٫۴، ۵ یا ۶ گیگاهرتز؟"},{"@type":"ListItem","position":4,"url":"https://bayatt.com/lessons/shutdown.html","name":"خاموش کردنِ کمپیوتر با یک کلید"},{"@type":"ListItem","position":5,"url":"https://bayatt.com/lessons/firewall.html","name":"فایروال چیست و چطور کار می‌کند؟"},{"@type":"ListItem","position":6,"url":"https://bayatt.com/lessons/internet.html","name":"اینترنت چطور کار می‌کند؟"},{"@type":"ListItem","position":7,"url":"https://bayatt.com/lessons/display-ports.html","name":"پورت‌های تصویر: VGA، DVI، HDMI، DisplayPort، USB-C"},{"@type":"ListItem","position":8,"url":"https://bayatt.com/lessons/ssh.html","name":"SSH چیست و چطور کار می‌کند؟"},{"@type":"ListItem","position":9,"url":"https://bayatt.com/lessons/vpn.html","name":"VPN چیست و چطور کار می‌کند؟"},{"@type":"ListItem","position":10,"url":"https://bayatt.com/lessons/dns.html","name":"۳ DNS رایگان برای امنیتِ خانواده"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://bayatt.com/lessons/dns-setup.html","name":"تغییرِ DNS روی روتر و کمپیوتر، قدم به قدم"},{"@type":"ListItem","position":2,"url":"https://bayatt.com/lessons/vpn-vs-dns.html","name":"VPN یا DNS؟ کدام واقعاً از شما محافظت می‌کند؟"},{"@type":"ListItem","position":3,"url":"https://bayatt.com/lessons/usb.html","name":"انواعِ USB: کدام بهتر است؟"},{"@type":"ListItem","position":4,"url":"https://bayatt.com/lessons/wifi.html","name":"باندهای وای‌فای: ۲٫۴، ۵ یا ۶ گیگاهرتز؟"},{"@type":"ListItem","position":5,"url":"https://bayatt.com/lessons/shutdown.html","name":"خاموش کردنِ کمپیوتر با یک کلید"},{"@type":"ListItem","position":6,"url":"https://bayatt.com/lessons/firewall.html","name":"فایروال چیست و چطور کار می‌کند؟"},{"@type":"ListItem","position":7,"url":"https://bayatt.com/lessons/internet.html","name":"اینترنت چطور کار می‌کند؟"},{"@type":"ListItem","position":8,"url":"https://bayatt.com/lessons/display-ports.html","name":"پورت‌های تصویر: VGA، DVI، HDMI، DisplayPort، USB-C"},{"@type":"ListItem","position":9,"url":"https://bayatt.com/lessons/ssh.html","name":"SSH چیست و چطور کار می‌کند؟"},{"@type":"ListItem","position":10,"url":"https://bayatt.com/lessons/vpn.html","name":"VPN چیست و چطور کار می‌کند؟"},{"@type":"ListItem","position":11,"url":"https://bayatt.com/lessons/dns.html","name":"۳ DNS رایگان برای امنیتِ خانواده"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a>
@@ -36,15 +36,22 @@
 <main id="main">
 <section class="sec page-head"><div class="wrap">
   <h1>همهٔ درس‌ها</h1>
-  <p class="lead">۱۰ درس در ۴ دسته؛ هر کدام با ویدیو، توضیح، تمرین و آزمون.</p>
+  <p class="lead">۱۱ درس در ۴ دسته؛ هر کدام با ویدیو، توضیح، تمرین و آزمون.</p>
   <div class="filters">
     <div class="chips" role="group" aria-label="فیلترِ دسته">
-      <button class="fchip" data-f="all" aria-pressed="true">همه <span>۱۰</span></button>
-      <button class="fchip" data-f="net" aria-pressed="false" style="--c:#22d3ee">شبکه و اینترنت <span>۳</span></button><button class="fchip" data-f="sec" aria-pressed="false" style="--c:#a78bfa">امنیت <span>۴</span></button><button class="fchip" data-f="hw" aria-pressed="false" style="--c:#34d399">سخت‌افزار <span>۲</span></button><button class="fchip" data-f="win" aria-pressed="false" style="--c:#fbbf24">ترفندهای ویندوز <span>۱</span></button>
+      <button class="fchip" data-f="all" aria-pressed="true">همه <span>۱۱</span></button>
+      <button class="fchip" data-f="net" aria-pressed="false" style="--c:#22d3ee">شبکه و اینترنت <span>۴</span></button><button class="fchip" data-f="sec" aria-pressed="false" style="--c:#a78bfa">امنیت <span>۴</span></button><button class="fchip" data-f="hw" aria-pressed="false" style="--c:#34d399">سخت‌افزار <span>۲</span></button><button class="fchip" data-f="win" aria-pressed="false" style="--c:#fbbf24">ترفندهای ویندوز <span>۱</span></button>
     </div>
     <input class="search" id="lsearch" type="search" placeholder="جست‌وجو… (مثلاً DNS)" aria-label="جست‌وجوی درس">
   </div>
-  <div class="grid" id="lgrid"><a class="card wide" href="lessons/vpn-vs-dns.html" data-cat="sec" data-q="VPN یا DNS؟ کدام واقعاً از شما محافظت می‌کند؟ VPN vs DNS تغییرِ DNS همان کارِ VPN را نمی‌کند. ببین هر کدام چه می‌کند و چه نمی‌کند، خطرِ VPNهای رایگان چیست، و تو کدام را لازم داری." style="--c:#a78bfa">
+  <div class="grid" id="lgrid"><a class="card wide" href="lessons/dns-setup.html" data-cat="net" data-q="تغییرِ DNS روی روتر و کمپیوتر، قدم به قدم How to Change DNS on Router and PC با یک تنظیمِ ساده همهٔ دستگاه‌های خانه را از سایت‌های خطرناک، بدافزار و محتوای بزرگسالان محافظت کن؛ رایگان و بدونِ نصبِ هیچ برنامه." style="--c:#22d3ee">
+  <div class="card-img"><img src="assets/thumbs/dns-setup.webp?v=5" alt="" loading="eager" width="960" height="540"></div>
+  <div class="card-body">
+    <span class="chip">شبکه و اینترنت</span> <span class="dur">ویدیوی کامل · ۵:۱۶</span>
+    <h3>تغییرِ DNS روی روتر و کمپیوتر</h3>
+    <p>با یک تنظیمِ ساده همهٔ دستگاه‌های خانه را از سایت‌های خطرناک، بدافزار و محتوای بزرگسالان محافظت کن؛ رایگان و بدونِ نصبِ هیچ برنامه.</p>
+  </div>
+</a><a class="card wide" href="lessons/vpn-vs-dns.html" data-cat="sec" data-q="VPN یا DNS؟ کدام واقعاً از شما محافظت می‌کند؟ VPN vs DNS تغییرِ DNS همان کارِ VPN را نمی‌کند. ببین هر کدام چه می‌کند و چه نمی‌کند، خطرِ VPNهای رایگان چیست، و تو کدام را لازم داری." style="--c:#a78bfa">
   <div class="card-img"><img src="assets/thumbs/vpn-vs-dns.webp?v=5" alt="" loading="eager" width="960" height="540"></div>
   <div class="card-body">
     <span class="chip">امنیت</span> <span class="dur">ویدیوی کامل · ۸:۳۳</span>
@@ -59,7 +66,7 @@
     <p>فرقِ USB تایپ‌A، مایکرو، تایپ‌C و لایتنینگ، و سرعتِ USB 2، 3 و 4 به زبانِ ساده؛ با یک نکتهٔ کاربردی دربارهٔ درگاهِ آبی.</p>
   </div>
 </a><a class="card" href="lessons/wifi.html" data-cat="net" data-q="باندهای وای‌فای: ۲٫۴، ۵ یا ۶ گیگاهرتز؟ Wi-Fi Bands فرقِ باندهای ۲٫۴، ۵ و ۶ گیگاهرتزِ وای‌فای در بُرد، سرعت و شلوغی؛ و اینکه کدام باند برای خانهٔ تو بهتر است." style="--c:#22d3ee">
-  <div class="card-img"><img src="assets/thumbs/wifi.webp?v=5" alt="" loading="eager" width="540" height="960"></div>
+  <div class="card-img"><img src="assets/thumbs/wifi.webp?v=5" alt="" loading="lazy" width="540" height="960"></div>
   <div class="card-body">
     <span class="chip">شبکه و اینترنت</span>
     <h3>باندهای وای‌فای</h3>
@@ -131,7 +138,7 @@
     </div>
     <div>
       <h3>تازه‌ترین درس‌ها</h3>
-      <ul><li><a href="lessons/vpn-vs-dns.html">VPN یا DNS؟</a></li><li><a href="lessons/usb.html">انواعِ USB</a></li><li><a href="lessons/wifi.html">باندهای وای‌فای</a></li><li><a href="lessons/shutdown.html">خاموشی با یک کلید</a></li></ul>
+      <ul><li><a href="lessons/dns-setup.html">تغییرِ DNS روی روتر و کمپیوتر</a></li><li><a href="lessons/vpn-vs-dns.html">VPN یا DNS؟</a></li><li><a href="lessons/usb.html">انواعِ USB</a></li><li><a href="lessons/wifi.html">باندهای وای‌فای</a></li></ul>
     </div>
   </div>
   <div class="wrap foot-bot">© ۲۰۲۶ THE BAYATT</div>
