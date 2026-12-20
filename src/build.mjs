@@ -53,6 +53,7 @@ function page({ r = '', path, title, desc, active, body, og = 'assets/thumbs/int
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="393C292EDC02F7C879BF4A794EB196F6">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url(path)}">
