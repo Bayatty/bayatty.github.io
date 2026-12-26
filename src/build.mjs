@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, CATS, PATH, LESSONS, TERMS } from './data.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const V = '6'; // bump to bust browser cache after changing css/js
+const V = '7'; // bump to bust browser cache after changing css/js
 const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const strip = (s) => String(s).replace(/<[^>]+>/g, '');
