@@ -476,7 +476,7 @@ export const LESSONS = [
     cat: 'net',
     wide: true,
     duration: '۵:۱۶',
-    youtube: '',         // YouTube video ID once uploaded (the part after watch?v=)
+    youtube: 'pmFfJVTFobc',         // YouTube video ID once uploaded (the part after watch?v=)
     title: 'تغییرِ DNS روی روتر و کمپیوتر، قدم به قدم',
     en: 'How to Change DNS on Router and PC',
     card: 'تغییرِ DNS روی روتر و کمپیوتر',
@@ -534,7 +534,7 @@ export const LESSONS = [
     cat: 'sec',
     wide: true,          // 16:9 long video: wide player, wide card
     duration: '۸:۳۳',
-    youtube: '',         // YouTube video ID once uploaded (the part after watch?v=)
+    youtube: 'cjZcLjIMfU0',         // YouTube video ID once uploaded (the part after watch?v=)
     title: 'VPN یا DNS؟ کدام واقعاً از شما محافظت می‌کند؟',
     en: 'VPN vs DNS',
     card: 'VPN یا DNS؟',
@@ -641,7 +641,7 @@ export const LESSONS = [
   {
     slug: 'wifi',
     cat: 'net',
-    youtube: '',
+    youtube: 'rM04N1aRUho',
     title: 'باندهای وای‌فای: ۲٫۴، ۵ یا ۶ گیگاهرتز؟',
     en: 'Wi-Fi Bands',
     card: 'باندهای وای‌فای',
@@ -721,7 +721,7 @@ export const LESSONS = [
   {
     slug: 'firewall',
     cat: 'sec',
-    youtube: '',
+    youtube: '6NNMdmMI62A',
     title: 'فایروال چیست و چطور کار می‌کند؟',
     en: 'Firewall',
     card: 'فایروال',
@@ -799,7 +799,7 @@ export const LESSONS = [
     slug: 'display-ports',
     media: 'ports',
     cat: 'hw',
-    youtube: '',
+    youtube: 'fGmqIKc_oFo',
     title: 'پورت‌های تصویر: VGA، DVI، HDMI، DisplayPort، USB-C',
     en: 'Display Ports',
     card: 'پورت‌های تصویر',
@@ -839,7 +839,7 @@ export const LESSONS = [
   {
     slug: 'ssh',
     cat: 'sec',
-    youtube: '',
+    youtube: 'Sa1zMvufHyU',
     title: 'SSH چیست و چطور کار می‌کند؟',
     en: 'SSH',
     card: 'SSH چیست؟',
@@ -877,7 +877,7 @@ export const LESSONS = [
   {
     slug: 'vpn',
     cat: 'sec',
-    youtube: '',
+    youtube: 'wlfYnOeYhn4',
     title: 'VPN چیست و چطور کار می‌کند؟',
     en: 'VPN',
     card: 'VPN چیست؟',
@@ -915,7 +915,7 @@ export const LESSONS = [
   {
     slug: 'dns',
     cat: 'net',
-    youtube: '',
+    youtube: 'lrFIkEgCvJ0',
     title: '۳ DNS رایگان برای امنیتِ خانواده',
     en: 'Family DNS',
     card: 'DNS برای خانواده',
